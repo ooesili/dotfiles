@@ -161,6 +161,7 @@ end
 alias ga='git add'
 alias gaa='git add --all'
 alias gapa='git add --patch'
+alias gan='git add -N'
 alias gb='git branch'
 alias gbd='git branch --delete'
 alias gbm='git branch --move'
