@@ -6,11 +6,16 @@
 }: let
   cfg = config.dotfiles.desktop;
 
-  wayland-configs = pkgs.runCommand "wayland-configs" {} ''
-    install -Dm644 ${./waybar-config} $out/etc/xdg/configctl/waybar-config
-    install -Dm644 ${./waybar-style.css} $out/etc/xdg/configctl/waybar-style.css
-    install -Dm644 ${./fuzzel.ini} $out/etc/xdg/fuzzel/fuzzel.ini
-  '';
+  wayland-configs =
+    pkgs.runCommand "wayland-configs" {
+      nativeBuildInputs = [pkgs.dart-sass];
+    } ''
+      sass ${./waybar-style.scss} waybar-style.css
+
+      install -Dm644 ${./waybar-config} $out/etc/xdg/configctl/waybar-config
+      install -Dm644 waybar-style.css $out/etc/xdg/configctl/waybar-style.css
+      install -Dm644 ${./fuzzel.ini} $out/etc/xdg/fuzzel/fuzzel.ini
+    '';
 
   swayPkg = config.programs.sway.package;
   start-session = pkgs.writeShellScript "start-start-session" ''

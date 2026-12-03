@@ -1,0 +1,175 @@
+$radius: 5px;
+$spacing: 3px;
+
+* {
+  /* `otf-font-awesome` is required to be installed for icons */
+  font-family: NotoSans Nerd Font, sans-serif;
+  font-size: 14px;
+}
+
+window#waybar {
+  /* background-color: rgba(43, 48, 59, 0.65); */
+  background-color: rgba(0, 0, 0, 0);
+  color: #DCD7BA;
+  transition-property: background-color;
+  transition-duration: 0.5s;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+.modules-left,
+.modules-right {
+  background-color: #181616;
+  border: 2px solid #393836;
+  border-top: none;
+  border-bottom-left-radius: $radius;
+  border-bottom-right-radius: $radius;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.modules-left {
+  margin-left: 12px;
+}
+
+.modules-right {
+  margin-right: 12px;
+}
+
+button {
+  /* Use box-shadow instead of border so the text isn't offset */
+  box-shadow: inset 0 -3px transparent;
+  /* Avoid rounded borders under each button name */
+  border: none;
+  border-radius: 0;
+}
+
+#workspaces button {
+  border-radius: inherit;
+  padding: 0 5px;
+  margin: 0 $spacing;
+  background-color: transparent;
+  color: #8a8980;
+  box-shadow: inset 0 -3px #393836;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 -3px #ffffff;
+  }
+
+  &.visible {
+    box-shadow: inset 0 -3px #dcd7ba;
+    color: #DCD7BA;
+  }
+
+  &.focused {
+    background-color: #393836;
+    color: #dcd7ba;
+  }
+
+  &.urgent {
+    background-color: #eb4d4b;
+  }
+}
+
+#mode {
+  margin: 0 $spacing;
+  background-color: #54546D;
+  border-bottom: 3px solid #E82424;
+  font-style: normal;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#network,
+#pulseaudio,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad {
+  padding: 0 10px;
+  background-color: #282727;
+  margin: 0px $spacing;
+}
+
+#clock {
+}
+
+#battery {
+}
+
+#battery.charging,
+#battery.plugged {
+}
+
+@keyframes blink {
+  to {
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+#battery.critical:not(.charging) {
+  background-color: #f53c3c;
+  color: #ffffff;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+label:focus {
+  background-color: #000000;
+}
+
+#cpu {
+}
+
+#memory {
+}
+
+#disk {
+}
+
+#network {
+}
+
+#network.disconnected {
+}
+
+#pulseaudio {
+}
+
+#pulseaudio.muted {
+}
+
+#temperature {
+}
+
+#temperature.critical {
+}
+// "format-icons": ["󰝦","󰪞","󰪟","󰪠","󰪡","󰪢","󰪣","󰪤","󰪥"],
+#tray {
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: #eb4d4b;
+}
+
+#idle_inhibitor {
+}
+
+#idle_inhibitor.activated {
+}
