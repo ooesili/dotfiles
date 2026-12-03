@@ -27,7 +27,6 @@
 
   general-plugins = [
     vimPlugins.auto-pairs
-    vimPlugins.base16-vim
     vimPlugins.blink-cmp
     vimPlugins.conform-nvim
     vimPlugins.diffview-nvim
