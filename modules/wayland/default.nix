@@ -55,6 +55,7 @@ in {
       pkgs.dunst
       pkgs.fuzzel
       pkgs.glib # for gsettings
+      pkgs.gnome-themes-extra
       pkgs.grim
       pkgs.kdePackages.polkit-kde-agent-1
       pkgs.lxappearance
@@ -81,7 +82,7 @@ in {
 
     environment.sessionVariables =
       {
-        # XCURSOR_THEME = "Adwaita";
+        XCURSOR_THEME = "Adwaita";
         XCURSOR_SIZE = "40";
         MOZ_ENABLE_WAYLAND = "1";
         NIXOS_OZONE_WL = "1";
@@ -92,7 +93,7 @@ in {
         GDK_BACKEND = "wayland,x11";
         SDL_VIDEO_DRIVER = "wayland";
         CLUTTER_BACKEND = "wayland";
-        # GTK_THEME = "Nord";
+        GTK_THEME = "Adwaita:dark";
 
         XDG_CACHE_HOME = "$HOME/.local/cache";
         XDG_CONFIG_HOME = "$HOME/.config";
