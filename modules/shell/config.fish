@@ -126,6 +126,30 @@ function sne
   sysnix edit nixpkgs#$argv[1] $argv[2..]
 end
 
+function makesh --description 'Make a new bash script'
+    if test (count $argv) -ne 1
+        echo "usage: makesh <filename>" >&2
+        return 1
+    end
+
+    set -l file $argv[1]
+
+    if test -e $file
+        echo "makesh: $file already exists" >&2
+        return 1
+    end
+
+    echo '#!/usr/bin/env bash
+set -euo pipefail
+
+main() {
+  echo \'hi\'
+}
+
+main "$@"' > $file
+    chmod +x $file
+end
+
 # aliases
 alias rg="rg --type-add 'tf:*.tf' --type-add 'tfvars:*.tfvars'"
 alias screenshot='grim -g (slurp)'
