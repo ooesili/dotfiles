@@ -23,12 +23,14 @@
     rust-overlay,
     mnw,
   }: let
-    impureBase = "/home/ooesili/sync/dotfiles/nix-config";
-
-    overlays = [
+    mkOverlays = {impureBase}: [
       rust-overlay.overlays.default
       (import ./overlays {inherit mnw impureBase;})
     ];
+
+    overlays = mkOverlays {
+      impureBase = "/home/ooesili/sync/dotfiles/nix-config";
+    };
     pkgs = import nixpkgs {
       system = "x86_64-linux";
       config.allowUnfree = true;
@@ -58,8 +60,6 @@
       };
     };
 
-    overlays.default = pkgs.lib.composeManyExtensions overlays;
-
     templates = {
       rust = {
         description = "Rust template using the oxalica Rust overlay.";
@@ -68,6 +68,8 @@
     };
 
     lib = {
+      mkOverlay = args: nixpkgs.lib.composeManyExtensions (mkOverlays args);
+
       nixosSystem = args @ {modules, ...}:
         nixpkgs.lib.nixosSystem (
           args
