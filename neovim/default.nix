@@ -31,6 +31,7 @@
 
   general-plugins = [
     vimPlugins.auto-pairs
+    vimPlugins.baleia-nvim
     vimPlugins.blink-cmp
     vimPlugins.conform-nvim
     vimPlugins.diffview-nvim

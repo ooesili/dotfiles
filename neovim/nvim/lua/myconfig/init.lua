@@ -367,6 +367,9 @@ require('lint').linters_by_ft = {
 require('fzf-lua').setup()
 FzfLua.register_ui_select()
 
+-- baleia
+vim.g.baleia = require("baleia").setup({})
+
 -- neogit
 require('neogit').setup({
   signs = {
@@ -375,6 +378,7 @@ require('neogit').setup({
     item = { "", "" },
     section = { "", "" },
   },
+  log_pager = { 'delta', '--width=115', '--file-style=omit', '--hunk-header-style=omit' }
 })
 local colors = require('kanagawa.colors').setup()
 vim.api.nvim_set_hl(0, 'NeogitChangeModified', { fg = colors.theme.vcs.changed, })
