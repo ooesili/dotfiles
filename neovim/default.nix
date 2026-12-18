@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  impureBase,
+  ...
+}: let
   inherit (pkgs) vimPlugins;
   mySnippets = {
     pname = "my-nvim-snippets";
@@ -73,7 +77,7 @@ in {
     start = language-plugins ++ general-plugins;
     dev.myconfig = {
       pure = ./nvim;
-      impure = "/home/ooesili/sync/dotfiles/nix-config/neovim/nvim";
+      impure = "${impureBase}/neovim/nvim";
     };
   };
 }

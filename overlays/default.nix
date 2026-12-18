@@ -1,4 +1,7 @@
-{mnw}: final: prev: {
+{
+  mnw,
+  impureBase,
+}: final: prev: {
   audio-mode = final.callPackage ../pkgs/audio-mode.nix {};
   axefx2-firmware = final.callPackage ../pkgs/axefx2-firmware.nix {};
   keymap-us-capsctrl = final.callPackage ../pkgs/keymap-us-capsctrl {};
@@ -47,7 +50,12 @@
     '';
   };
 
-  neovim = mnw.lib.wrap prev ../neovim;
+  neovim =
+    mnw.lib.wrap {
+      pkgs = prev;
+      inherit impureBase;
+    }
+    ../neovim;
 
   kanagawa = prev.callPackage ../pkgs/kanagawa {};
 

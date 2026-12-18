@@ -23,9 +23,11 @@
     rust-overlay,
     mnw,
   }: let
+    impureBase = "/home/ooesili/sync/dotfiles/nix-config";
+
     overlays = [
       rust-overlay.overlays.default
-      (import ./overlays {inherit mnw;})
+      (import ./overlays {inherit mnw impureBase;})
     ];
     pkgs = import nixpkgs {
       system = "x86_64-linux";
