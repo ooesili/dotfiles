@@ -9,3 +9,5 @@ clipboard-write = "allow"
 confirm-close-surface = false
 
 config-file = ?~/.config/ghostty/config.ghostty
+
+keybind = ctrl+enter=unbind
