@@ -72,7 +72,10 @@
     mySnippets
   ];
 in {
-  initLua = "require('myconfig')";
+  initLua = ''
+    vim.g.impure_myconfig = "${impureBase}/neovim/nvim"
+    require('myconfig')
+  '';
 
   plugins = {
     start = language-plugins ++ general-plugins;

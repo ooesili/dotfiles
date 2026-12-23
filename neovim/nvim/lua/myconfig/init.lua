@@ -194,6 +194,9 @@ vim.lsp.enable({
   'ts_ls',
   'zls'
 })
+vim.lsp.config('lua_ls', {
+  settings = { Lua = { codeLens = { enable = false } } }
+})
 
 -- better whitespace
 vim.g.better_whitespace_filetypes_blacklist = {
@@ -382,3 +385,8 @@ require('neogit').setup({
 })
 local colors = require('kanagawa.colors').setup()
 vim.api.nvim_set_hl(0, 'NeogitChangeModified', { fg = colors.theme.vcs.changed, })
+
+-- lazydev
+require('lazydev').setup({
+  library = { vim.g.impure_myconfig }
+})
