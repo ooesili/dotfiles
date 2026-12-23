@@ -381,7 +381,11 @@ require('neogit').setup({
     item = { "", "" },
     section = { "", "" },
   },
-  log_pager = { 'delta', '--width=115', '--file-style=omit', '--hunk-header-style=omit' }
+  -- log_pager = {
+  log_pager = {
+    'sh', '-c',
+    'delta --width=115 --file-style=omit --hunk-header-style=omit | sed 1d | head -c -1',
+  }
 })
 local colors = require('kanagawa.colors').setup()
 vim.api.nvim_set_hl(0, 'NeogitChangeModified', { fg = colors.theme.vcs.changed, })
