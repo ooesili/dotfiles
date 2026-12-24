@@ -384,7 +384,7 @@ require('neogit').setup({
   -- log_pager = {
   log_pager = {
     'sh', '-c',
-    'delta --width=115 --file-style=omit --hunk-header-style=omit | sed 1d | head -c -1',
+    [[delta --width=115 --file-style=omit --hunk-header-style=omit | awk 'NR>2{printf "\n"} NR>1{printf "%s",$0}']]
   }
 })
 local colors = require('kanagawa.colors').setup()
